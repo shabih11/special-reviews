@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تقييمات سبيشل</title><style>
+:root{font-family:system-ui,sans-serif;color:#202923;background:#f4f6f3;--font-size-base:1rem}
+body{max-width:58rem;margin:2rem auto;padding:0 1rem}
+details{background:#fff;border:1px solid #d9e2db;border-radius:.65rem;padding:1rem;margin:1rem 0}
+summary{font-weight:650;cursor:pointer}
+.review-meta{color:#526457;font-size:.9rem}
+.review-comment{padding:.7rem .85rem;background:#f1f5f2;border-radius:.4rem;unicode-bidi:plaintext}
+#review-list-nov08>hr{display:none}
+.viz-row{display:flex;align-items:center;gap:.65rem}
+textarea,button{font:inherit}
+textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:3.1rem;border:1px solid #bdc9bf;border-radius:.4rem;padding:.55rem}
+button{border:1px solid #8aa295;background:white;border-radius:.4rem;padding:.25rem .6rem;cursor:pointer;color:#16462e}
+button[aria-pressed=true],button.btn-primary{color:white;background:#235c40;border-color:#235c40}
+button:disabled{opacity:.5;cursor:default}
+</style><body><div id="comments-december20" dir="rtl">
+  <h1>تقييمات سبيشل</h1>
+  <button type="button" id="refresh-reviews">تحديث القائمة</button><p id="review-period" aria-live="polite">جاري تحميل التقييمات</p><div id="review-list-nov08"></div>
+  <hr>
+  <h3>الردود المختارة</h3>
+  <div id="selected-nov08" aria-live="polite"></div>
+  <button type="button" class="btn btn-primary" id="copy-nov08" disabled>نسخ الردود المختارة</button>
+  <span id="copy-status-nov08" aria-live="polite"></span>
+</div>
+<style>
+#comments-december20 .model-row{display:grid;gap:calc(var(--font-size-base) * .5);margin:calc(var(--font-size-base) * 1) 0}
+#comments-december20 .model-text{flex:1;min-width:0;white-space:pre-line}
+#comments-december20 .review-meta{margin:8px 0}
+#comments-december20 .review-comment{white-space:pre-line;margin:10px 0 18px}
+#comments-december20 .selected-text{white-space:pre-line;margin:12px 0 20px}
+</style>
+<script type="module" src="./app.js"></script></body></html>
