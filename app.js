@@ -222,7 +222,9 @@ async function loadReviews() {
       read('/review_board?select=id,review&order=position.asc,id.asc'),
       read('/review_board_metadata?select=date_from,date_to'),
     ]);
-    await readShared();
+    await readShared().catch(() => {
+      sharedStatus.textContent = 'المزامنة غير متاحة حاليا. يمكنك قراءة التقييمات والنماذج';
+    });
     const dateRange = ranges[0];
     reviews = rows.map(row => ({ ...row.review, id: row.id }));
     period.textContent = `${reviews.length} تقييم بانتظار الرد` + (dateRange
