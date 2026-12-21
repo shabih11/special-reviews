@@ -183,9 +183,16 @@ list.addEventListener('click', async event => {
   const controls = card.querySelectorAll('button[data-model]');
   controls.forEach(control => { control.disabled = true; });
   try {
-    const [row] = await writeShared('/review_board_selection?on_conflict=review_id', 'POST', {
-      review_id: id, model_index: selectedModel, selected_text: selectedModel === null ? null : field.value,
-    }, 'resolution=merge-duplicates,return=representation');
+    const fields = { model_index: selectedModel, selected_text: selectedModel === null ? null : field.value };
+    const update = () => writeShared(`/review_board_selection?review_id=eq.${id}`, 'PATCH', fields, 'return=representation');
+    let [row] = await update();
+    if (!row) {
+      [row] = await writeShared('/review_board_selection?on_conflict=review_id', 'POST', {
+        review_id: id, ...fields,
+      }, 'resolution=ignore-duplicates,return=representation');
+      if (!row) [row] = await update();
+    }
+    if (!row) throw new Error('Shared selection was not saved');
     showShared(row);
     sharedStatus.textContent = selectedModel === null ? 'أُلغي الاختيار للجميع' : 'ظهر الاختيار للجميع';
   } catch {
